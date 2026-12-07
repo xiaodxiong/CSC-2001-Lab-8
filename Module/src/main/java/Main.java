@@ -1,20 +1,26 @@
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
-    // add six to a number
-    public static int addSix(int a){
-        return a + 6;
+    static int[] sizes = {1000, 100000, 10000000, 50000000};
+
+    static TreeNode<Spot> root = null;
+    static int count = 0;
+
+    static void growTo(int target) {
+        while (count < target) {
+            root = BST.insert(root, Spot.randomSpot());   // static call, pass the tree in
+            count++;
+        }
     }
 
-    static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
-
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + Main.addSix(i));
+    public static void main(String[] args) {
+        for (int i = 0; i < sizes.length; i++) {
+            growTo(sizes[i]);
+            long startTime = System.nanoTime();
+            BST.insert(root, Spot.randomSpot());
+            long endTime = System.nanoTime();
+            long duration = ((endTime - startTime));
+            IO.println("inserting into BST of size " + sizes[i] + " took " + duration + " nanoseconds.\n");
         }
     }
 }
